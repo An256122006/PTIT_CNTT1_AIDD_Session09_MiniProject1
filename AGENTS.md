@@ -2,7 +2,7 @@
 
 ## Lệnh
 - Chạy bộ test hợp đồng: `npm test` (chạy trên bản sao dữ liệu, không đổi dữ liệu thật).
-- Chạy thử từng lệnh qua bản sao dữ liệu (hôm nay mặc định `2026-12-18`): `node scripts/try.js books`, `node scripts/try.js overdue`.
+- Chạy thử từng lệnh qua bản sao dữ liệu (hôm nay mặc định `2026-12-18`): `node scripts/try.js books`, `node scripts/try.js overdue`, `node scripts/try.js search mang`.
 - Cú pháp chạy trực tiếp chương trình: `node src/app.js <lệnh> [tham số]`.
 
 ## Cấu trúc thư mục
