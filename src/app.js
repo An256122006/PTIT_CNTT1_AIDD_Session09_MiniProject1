@@ -8,11 +8,21 @@ const USAGE = [
   '  node src/app.js overdue                         phiếu quá hạn chưa trả',
 ];
 
+const { runBooks } = require('./commands/books');
+
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['borrow', 'S03', 'BD05'].
 // Trả { code: mã thoát, lines: các dòng in ra màn hình (console.log), errors: các dòng báo lỗi (console.error) }.
-// Chưa làm lệnh nào: lệnh nào cũng trả cách dùng, mã thoát 1.
+const COMMANDS = {
+  books: () => runBooks(),
+};
+
 function run(params) {
-  return { code: 1, errors: USAGE };
+  const args = Array.isArray(params) ? params : [];
+  const cmd = args[0];
+  if (!cmd || !Object.prototype.hasOwnProperty.call(COMMANDS, cmd)) {
+    return { code: 1, errors: USAGE };
+  }
+  return COMMANDS[cmd](args.slice(1));
 }
 
 if (require.main === module) {
